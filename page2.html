@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>能力展示 - 李镁涵</title>
+    <style>
+        :root {
+            --primary-color: #e8a87c;
+            --primary-dark: #c9936a;
+            --bg-light: #fefdfb;
+            --bg-card: #ffffff;
+            --text-primary: #2d2d2d;
+            --text-secondary: #6b6b6b;
+            --text-muted: #999999;
+            --shadow-sm: 0 2px 8px rgba(232, 168, 124, 0.08);
+            --shadow-md: 0 4px 16px rgba(232, 168, 124, 0.12);
+            --shadow-lg: 0 8px 32px rgba(232, 168, 124, 0.16);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        nav .nav-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, var(--primary-color), var(--primary-dark));
+            border-radius: 2px;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        
+        .achievement-card {
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.06), rgba(232, 168, 124, 0.03));
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            border-left: 3px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.1), rgba(232, 168, 124, 0.05));
+        }
+        
+        .achievement-card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+        
+        .achievement-card .title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        
+        .achievement-card .desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.1), rgba(232, 168, 124, 0.05));
+            border-radius: 20px;
+            padding: 10px 16px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--primary-dark);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-tag:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary-color), transparent);
+            border-radius: 1px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.04), rgba(232, 168, 124, 0.02));
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.08), rgba(232, 168, 124, 0.04));
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 24px;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .timeline-item h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .timeline-item .role {
+            font-size: 13px;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        
+        .timeline-item p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .certificate-card {
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.05), transparent);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .certificate-card img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 16px;
+        }
+        
+        .certificate-card .label {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .stats-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.05), transparent);
+            border-radius: var(--radius-md);
+        }
+        
+        .stat-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+        
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin: 40px auto;
+            max-width: 900px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        
+        footer h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        
+        .contact-item {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .contact-item strong {
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 600px) {
+            nav .nav-container {
+                gap: 16px;
+            }
+            
+            nav a {
+                font-size: 12px;
+            }
+            
+            .achievements-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-header {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">首页</a>
+            <a href="index.html#about">关于我</a>
+            <a href="page2.html">能力展示</a>
+            <a href="page3.html">生活碎片</a>
+            <a href="#contact">联系我</a>
+        </div>
+    </nav>
+    
+    <div class="header">
+        <h1>能力展示</h1>
+        <p>专业能力、实践经历与荣誉成就</p>
+    </div>
+    
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title">核心数据</h2>
+            <div class="stats-header">
+                <div class="stat-card">
+                    <div class="number">6+</div>
+                    <div class="label">荣誉奖项</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">5/247</div>
+                    <div class="label">专业排名</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">540</div>
+                    <div class="label">英语四级</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">10+</div>
+                    <div class="label">专业技能</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">荣誉奖项</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="icon">🏆</div>
+                    <div class="title">国家励志奖学金</div>
+                    <div class="desc">2024-2025学年</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="icon">📚</div>
+                    <div class="title">校级三好学生</div>
+                    <div class="desc">综合评优获奖</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="icon">💡</div>
+                    <div class="title">蓝桥杯三等奖</div>
+                    <div class="desc">程序设计大赛</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="icon">🌟</div>
+                    <div class="title">优秀团员</div>
+                    <div class="desc">年度表彰</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="icon">📝</div>
+                    <div class="title">优良学风标兵</div>
+                    <div class="desc">学风建设表彰</div>
+                </div>
+                <div class="achievement-card">
+                    <div class="icon">🌐</div>
+                    <div class="title">英语四级</div>
+                    <div class="desc">已通过</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">专业技能</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Java编程</div>
+                <div class="skill-tag">HTML/CSS</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">MySQL</div>
+                <div class="skill-tag">JSP开发</div>
+                <div class="skill-tag">Office办公</div>
+                <div class="skill-tag">文案撰写</div>
+                <div class="skill-tag">活动策划</div>
+                <div class="skill-tag">数字电路</div>
+                <div class="skill-tag">AI辅助开发</div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">实践经历</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>班级纪律委员</h4>
+                    <div class="role">班级管理 · 2024年至今</div>
+                    <p>维护课堂秩序，统计考勤，组织学风建设主题活动</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>校心理健康协会干事</h4>
+                    <div class="role">社团干事 · 2024年至今</div>
+                    <p>参与组织心理健康活动，协助开展心理讲座和团体辅导</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>学院党政办公室学生助理</h4>
+                    <div class="role">行政助理 · 2025年至今</div>
+                    <p>协助整理归档文件、接待师生、撰写通知文案，熟悉行政办公流程</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>新生朋辈辅导员</h4>
+                    <div class="role">新生指导 · 2025年至今</div>
+                    <p>对接大一新生，解答选课、学习、生活疑问，分享专业经验</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>认知实习</h4>
+                    <div class="role">专业实习 · 2025年</div>
+                    <p>参观武汉多家科技公司，了解行业发展动态和企业工作环境</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>工程实训-爱心灯制作</h4>
+                    <div class="role">课程实训 · 2025年</div>
+                    <p>完成爱心灯电路设计与焊接，掌握电路原理和硬件制作技能</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">证书展示</h2>
+            <div class="certificate-card">
+                <img src="cert_all.jpg" alt="荣誉证书合集">
+                <div class="label">包含国家励志奖学金、三好学生、优秀团员等荣誉证书</div>
+            </div>
+        </section>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="index.html" class="btn btn-outline">返回首页</a>
+        <a href="page3.html" class="btn">探索生活碎片</a>
+    </div>
+    
+    <footer id="contact">
+        <h3>联系方式</h3>
+        <div class="contact-info">
+            <div class="contact-item"><strong>院校:</strong> 华北水利水电大学 · 慧泉书院</div>
+            <div class="contact-item"><strong>专业:</strong> 软件工程（大二）</div>
+            <div class="contact-item"><strong>邮箱:</strong> 398430512@qq.com</div>
+        </div>
+    </footer>
+</body>
+</html>

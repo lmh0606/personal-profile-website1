@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生活碎片 - 李镁涵</title>
+    <style>
+        :root {
+            --primary-color: #e8a87c;
+            --primary-dark: #c9936a;
+            --bg-light: #fefdfb;
+            --bg-card: #ffffff;
+            --text-primary: #2d2d2d;
+            --text-secondary: #6b6b6b;
+            --text-muted: #999999;
+            --shadow-sm: 0 2px 8px rgba(232, 168, 124, 0.08);
+            --shadow-md: 0 4px 16px rgba(232, 168, 124, 0.12);
+            --shadow-lg: 0 8px 32px rgba(232, 168, 124, 0.16);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 14px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        nav .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.1), rgba(232, 168, 124, 0.05));
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            background: linear-gradient(180deg, var(--primary-color), var(--primary-dark));
+            border-radius: 2px;
+        }
+        
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .masonry-grid.center {
+            justify-items: center;
+        }
+        
+        .masonry-grid.two-col {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card.wide {
+            grid-column: span 2;
+        }
+        
+        .card.tall .card-image {
+            aspect-ratio: 3/4;
+        }
+        
+        .card-image {
+            width: 100%;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(232, 168, 124, 0.1), rgba(232, 168, 124, 0.05));
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .card:hover .card-image img {
+            transform: scale(1.05);
+        }
+        
+        .card-content {
+            padding: 16px;
+        }
+        
+        .card-content h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+        }
+        
+        .card-content p {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        .horizontal-card {
+            display: flex;
+            gap: 20px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            margin-bottom: 16px;
+        }
+        
+        .horizontal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .horizontal-card .card-image {
+            width: 160px;
+            height: 120px;
+            aspect-ratio: auto;
+            border-radius: var(--radius-md);
+            flex-shrink: 0;
+        }
+        
+        .horizontal-card .card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0;
+        }
+        
+        .horizontal-card .card-content h4 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+        
+        .horizontal-card .card-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        
+        .scrolling-gallery {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        
+        .scrolling-gallery h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 16px;
+        }
+        
+        .scrolling-row {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            scroll-snap-type: x mandatory;
+        }
+        
+        .scrolling-row::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .scrolling-row::-webkit-scrollbar-track {
+            background: rgba(232, 168, 124, 0.1);
+            border-radius: 3px;
+        }
+        
+        .scrolling-row::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+        
+        .scrolling-item {
+            flex-shrink: 0;
+            width: 180px;
+            scroll-snap-align: start;
+        }
+        
+        .scrolling-item .item-image {
+            width: 180px;
+            height: 135px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .scrolling-item .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .scrolling-item:hover .item-image img {
+            transform: scale(1.05);
+        }
+        
+        .scrolling-item .item-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            box-shadow: none;
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        footer {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+        }
+        
+        footer h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        
+        .contact-item {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .contact-item strong {
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            nav .nav-container {
+                gap: 16px;
+            }
+            
+            nav a {
+                font-size: 12px;
+            }
+            
+            .masonry-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .masonry-grid.two-col {
+                grid-template-columns: 1fr;
+            }
+            
+            .card.wide {
+                grid-column: span 1;
+            }
+            
+            .horizontal-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .horizontal-card .card-image {
+                width: 100%;
+                height: 180px;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .masonry-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">首页</a>
+            <a href="index.html#about">关于我</a>
+            <a href="page2.html">能力展示</a>
+            <a href="page3.html">生活碎片</a>
+            <a href="#contact">联系我</a>
+        </div>
+    </nav>
+    
+    <div class="header">
+        <h1>生活碎片</h1>
+        <p>课余时光收集的美好瞬间，记录生活中的小确幸</p>
+    </div>
+    
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title">手绘作品</h2>
+            <div class="masonry-grid two-col" style="max-width: 700px; margin: 0 auto;">
+                <div class="card" style="width: 100%;">
+                    <div class="card-image">
+                        <img src="draw_lighthouse.jpg" alt="灯塔素描">
+                    </div>
+                    <div class="card-content">
+                        <h4>灯塔风景临摹</h4>
+                        <p>用素描线条表现明暗层次</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 100%;">
+                    <div class="card-image">
+                        <img src="draw_dog.jpg" alt="小狗素描">
+                    </div>
+                    <div class="card-content">
+                        <h4>小狗静物插画</h4>
+                        <p>柔和线条表现毛茸茸的质感</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">阅读时光</h2>
+            <div class="horizontal-card">
+                <div class="card-image">
+                    <img src="book_photo.jpg" alt="摄影书籍">
+                </div>
+                <div class="card-content">
+                    <h4>摄影学习</h4>
+                    <p>课余自学摄影构图知识，学习不同拍摄角度、光影搭配，提升记录风景的拍摄审美</p>
+                </div>
+            </div>
+            <div class="horizontal-card">
+                <div class="card-image">
+                    <img src="reading.jpg" alt="阅读">
+                </div>
+                <div class="card-content">
+                    <h4>阅读时光</h4>
+                    <p>在图书馆安静阅读，沉浸在文字的世界里，丰富内心世界</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">校园风光</h2>
+            <div class="scrolling-gallery">
+                <div class="scrolling-row">
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="campus_rose.jpg" alt="春日蔷薇">
+                        </div>
+                        <div class="item-label">春日蔷薇花墙</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="sunset_sky.jpg" alt="傍晚晚霞">
+                        </div>
+                        <div class="item-label">傍晚粉调晚霞</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">天空日记</h2>
+            <div class="scrolling-gallery">
+                <h4>天空收藏集</h4>
+                <div class="scrolling-row">
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="sky1.jpg" alt="晴朗天空">
+                        </div>
+                        <div class="item-label">晴朗天空</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="sky2.jpg" alt="黄昏时分">
+                        </div>
+                        <div class="item-label">黄昏时分</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="twilight1.jpg" alt="暮色晚霞">
+                        </div>
+                        <div class="item-label">暮色晚霞</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="twilight2.jpg" alt="湖畔黄昏">
+                        </div>
+                        <div class="item-label">湖畔黄昏</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="twilight3.jpg" alt="建筑剪影">
+                        </div>
+                        <div class="item-label">建筑剪影</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="flower1.jpg" alt="春日繁花">
+                        </div>
+                        <div class="item-label">春日繁花</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">萌宠时刻</h2>
+            <div class="masonry-grid">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="cat_street.jpg" alt="路边小猫">
+                    </div>
+                    <div class="card-content">
+                        <h4>路边小白猫</h4>
+                        <p>夜晚路边偶遇的温顺小猫</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="cat1.jpg" alt="可爱猫咪">
+                    </div>
+                    <div class="card-content">
+                        <h4>可爱猫咪</h4>
+                        <p>冬日里的小猫咪</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="dog1.jpg" alt="呆萌小狗">
+                    </div>
+                    <div class="card-content">
+                        <h4>呆萌小狗</h4>
+                        <p>偶遇的可爱小狗</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">手工DIY</h2>
+            <div class="masonry-grid two-col" style="max-width: 700px; margin: 0 auto;">
+                <div class="card" style="width: 100%;">
+                    <div class="card-image">
+                        <img src="handmade-item1.jpg" alt="花朵装饰">
+                    </div>
+                    <div class="card-content">
+                        <h4>花朵装饰</h4>
+                        <p>手作黏土作品</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 100%;">
+                    <div class="card-image">
+                        <img src="handmade-item2.jpg" alt="镂空挂件">
+                    </div>
+                    <div class="card-content">
+                        <h4>镂空挂件</h4>
+                        <p>手作黏土作品</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 100%;">
+                    <div class="card-image">
+                        <img src="handmade-item3.jpg" alt="精致摆件">
+                    </div>
+                    <div class="card-content">
+                        <h4>精致摆件</h4>
+                        <p>手作黏土作品</p>
+                    </div>
+                </div>
+                <div class="card" style="width: 100%;">
+                    <div class="card-image">
+                        <img src="diy-cake.jpg" alt="自制蛋糕">
+                    </div>
+                    <div class="card-content">
+                        <h4>自制甜品</h4>
+                        <p>亲手制作抹茶蛋糕</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">养生笔记</h2>
+            <div class="scrolling-gallery">
+                <h4>养生知识笔记</h4>
+                <div class="scrolling-row">
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="guasha-learn1.png" alt="穴位图解">
+                        </div>
+                        <div class="item-label">穴位图解</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="wellness-note1.jpg" alt="养生笔记1">
+                        </div>
+                        <div class="item-label">养生笔记1</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="wellness-note2.jpg" alt="养生笔记2">
+                        </div>
+                        <div class="item-label">养生笔记2</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="wellness-note3.jpg" alt="养生笔记3">
+                        </div>
+                        <div class="item-label">养生笔记3</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="wellness-note4.jpg" alt="养生笔记4">
+                        </div>
+                        <div class="item-label">养生笔记4</div>
+                    </div>
+                    <div class="scrolling-item">
+                        <div class="item-image">
+                            <img src="wellness-note5.jpg" alt="养生笔记5">
+                        </div>
+                        <div class="item-label">养生笔记5</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">生活点滴</h2>
+            <div class="masonry-grid">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="photographic1.jpg" alt="城市夜景">
+                    </div>
+                    <div class="card-content">
+                        <h4>城市夜景</h4>
+                        <p>夜幕下的城市桥梁</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="plantflower.jpg" alt="绿植">
+                    </div>
+                    <div class="card-content">
+                        <h4>阳台绿植</h4>
+                        <p>精心养护的多肉植物</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="sport.jpg" alt="运动">
+                    </div>
+                    <div class="card-content">
+                        <h4>体育运动</h4>
+                        <p>课余锻炼保持活力</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">社会实践</h2>
+            <div class="horizontal-card">
+                <div class="card-image">
+                    <img src="part-time-job.jpg" alt="兼职工作">
+                </div>
+                <div class="card-content">
+                    <h4>兼职实践</h4>
+                    <p>参与社会实践工作，锻炼沟通能力和团队协作能力，丰富职场经验</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <div class="action-buttons">
+        <a href="index.html" class="btn btn-outline">返回首页</a>
+        <a href="page2.html" class="btn">查看能力展示</a>
+    </div>
+    
+    <footer id="contact">
+        <h3>联系方式</h3>
+        <div class="contact-info">
+            <div class="contact-item"><strong>院校:</strong> 华北水利水电大学 · 慧泉书院</div>
+            <div class="contact-item"><strong>专业:</strong> 软件工程（大二）</div>
+            <div class="contact-item"><strong>邮箱:</strong> 398430512@qq.com</div>
+        </div>
+    </footer>
+</body>
+</html>
